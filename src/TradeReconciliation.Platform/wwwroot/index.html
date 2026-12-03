@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trade Reconciliation</title>
+<style>
+:root{font:16px system-ui;color:#172b3a;background:#f2f5f7}
+body{max-width:1100px;margin:48px auto;padding:0 24px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:24px}
+h1{font-size:28px;font-weight:650}h2{font-size:19px;margin-top:36px}
+table{width:100%;border-collapse:collapse;background:white}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #dfe6eb}
+th{font-size:13px;color:#526576}p{color:#526576}
+.scroll{overflow:auto}#connection{font-size:14px}a{color:#1b6699}
+</style>
+<header><h1>Trade Reconciliation</h1><span id="connection" role="status">Connecting…</span></header>
+<p>Positions and trade discrepancies from the local pipeline.</p>
+<h2>Positions</h2>
+<div class="scroll"><table><thead><tr><th>Account</th><th>Symbol</th><th>Currency</th><th>Quantity</th><th>Average cost</th><th>Realized P&amp;L</th><th>Unrealized P&amp;L</th></tr></thead><tbody id="positions"></tbody></table></div>
+<h2>Break history</h2>
+<div class="scroll"><table><thead><tr><th>Trade</th><th>Source</th><th>Type</th><th>Details at opening</th><th>Status</th></tr></thead><tbody id="breaks"></tbody></table></div>
+<p><a href="/health">Health</a> · <a href="/metrics">Metrics</a> · <a href="/events">Event log</a></p>
+<script src="/dashboard.js"></script>
+</html>
