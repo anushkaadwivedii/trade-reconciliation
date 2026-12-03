@@ -1,5 +1,6 @@
 x-app: &app
   build: .
+  image: trade-reconciliation:local
   environment: &environment
     TRADE_DB_CONNECTION: Host=postgres;Database=trades;Username=trade_demo;Password=trade_demo_local
     KAFKA_BOOTSTRAP_SERVERS: kafka:9092

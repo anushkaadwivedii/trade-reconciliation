@@ -13,4 +13,22 @@ jobs:
       - run: dotnet test tests/TradeReconciliation.Tests -c Release --no-build
       - run: dotnet test tests/TradeReconciliation.IntegrationTests -c Release --no-build
       - run: docker compose -f compose.yaml -f compose.platform.yaml config --quiet
-      - run: docker build . --tag reconflow:test
+      - run: docker build . --tag trade-reconciliation:local
+      - name: Run packaged application
+        run: |
+          mkdir -p artifacts/simulation
+          docker compose -f compose.yaml -f compose.platform.yaml up -d --no-build --wait normalizer worker monitor
+          docker compose -f compose.yaml -f compose.platform.yaml run --rm --user "$(id -u):$(id -g)" simulator simulate --seed 42 --count 10 --fault-rate 0 --output /artifacts/simulation
+          for attempt in $(seq 1 60); do
+            if [ "$(curl -fsS http://localhost:5080/events | jq length)" = 30 ]; then break; fi
+            sleep 1
+          done
+          test "$(curl -fsS http://localhost:5080/events | jq length)" = 30
+          curl -fsS http://localhost:5080/ | grep 'Trade Reconciliation'
+          docker compose -f compose.yaml -f compose.platform.yaml run --rm --user "$(id -u):$(id -g)" simulator evaluate --input /artifacts/simulation --output /artifacts/evaluation.md
+      - name: Packaged application logs
+        if: failure()
+        run: docker compose -f compose.yaml -f compose.platform.yaml logs
+      - name: Stop packaged application
+        if: always()
+        run: docker compose -f compose.yaml -f compose.platform.yaml down
