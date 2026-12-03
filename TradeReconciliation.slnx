@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/bench/">
+    <Project Path="bench/TradeReconciliation.Benchmarks/TradeReconciliation.Benchmarks.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/TradeReconciliation.KafkaDemo/TradeReconciliation.KafkaDemo.csproj" />
+    <Project Path="src/TradeReconciliation.Platform/TradeReconciliation.Platform.csproj" />
+    <Project Path="src/TradeReconciliation/TradeReconciliation.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TradeReconciliation.IntegrationTests/TradeReconciliation.IntegrationTests.csproj" />
+    <Project Path="tests/TradeReconciliation.Tests/TradeReconciliation.Tests.csproj" />
+  </Folder>
+</Solution>

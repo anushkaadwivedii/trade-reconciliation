@@ -1,3 +1,6 @@
 **/bin/
 **/obj/
 **/TestResults/
+artifacts/
+BenchmarkDotNet.Artifacts/
+**/__pycache__/

@@ -1,0 +1,16 @@
+name: Build and test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build TradeReconciliation.slnx -c Release
+      - run: dotnet test tests/TradeReconciliation.Tests -c Release --no-build
+      - run: dotnet test tests/TradeReconciliation.IntegrationTests -c Release --no-build
+      - run: docker compose -f compose.yaml -f compose.platform.yaml config --quiet
+      - run: docker build . --tag reconflow:test

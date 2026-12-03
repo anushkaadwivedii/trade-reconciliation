@@ -1,0 +1,30 @@
+x-app: &app
+  build: .
+  environment: &environment
+    TRADE_DB_CONNECTION: Host=postgres;Database=trades;Username=trade_demo;Password=trade_demo_local
+    KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    MONGO_CONNECTION: mongodb://mongo:27017
+  depends_on:
+    postgres: {condition: service_healthy}
+    kafka: {condition: service_healthy}
+    mongo: {condition: service_healthy}
+services:
+  kafka:
+    ports: !reset []
+    environment:
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+  normalizer:
+    <<: *app
+    command: ["normalizer"]
+  worker:
+    <<: *app
+    command: ["worker"]
+  monitor:
+    <<: *app
+    command: ["serve"]
+    ports: ["127.0.0.1:5080:5080"]
+  simulator:
+    <<: *app
+    command: ["simulate", "--seed", "42", "--count", "100", "--fault-rate", "0.1", "--output", "/artifacts/simulation"]
+    profiles: ["tools"]
+    volumes: ["./artifacts:/artifacts"]
